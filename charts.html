@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E-Commerce Report Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            dark: '#090A14',
+            primary: '#DF6B33',
+            primaryHover: '#C95A26',
+            primaryLight: 'rgba(223, 107, 51, 0.1)',
+            card: '#0F1117',
+            border: '#1E2030',
+            muted: '#6B7280',
+          },
+          fontFamily: {
+            poppins: ['Poppins', 'sans-serif'],
+            inter: ['Inter', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #090A14;
+      font-family: 'Inter', sans-serif;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0F1117; }
+    ::-webkit-scrollbar-thumb { background: #1E2030; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #2E3040; }
+  </style>
+</head>
+<body class="min-h-screen p-4 sm:p-6 lg:p-8">
+
+  <div class="max-w-7xl mx-auto">
+
+    <!-- Header -->
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
+      <div>
+        <h1 class="font-poppins text-2xl sm:text-3xl font-extrabold text-white">Report Dashboard</h1>
+        <p class="font-inter text-sm mt-1" style="color: #6B7280;">E-Commerce Analytics — January to December 2026</p>
+      </div>
+      <div class="flex items-center gap-3">
+        <select id="yearSelect" class="font-inter text-sm text-gray-200 rounded-xl px-4 py-2.5 outline-none cursor-pointer" style="background-color: #14161F; border: 1px solid #1E2030;">
+          <option>January — December 2026</option>
+          <option>January — December 2025</option>
+          <option>January — December 2024</option>
+        </select>
+        <button class="flex items-center gap-2 px-4 py-2.5 rounded-xl font-inter text-sm font-medium text-white transition-all cursor-pointer" style="background: linear-gradient(135deg, #DF6B33 0%, #C95A26 100%);">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
+          </svg>
+          Export
+        </button>
+      </div>
+    </div>
+
+    <!-- KPI Cards -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-6">
+      <div class="rounded-2xl p-4 sm:p-5" style="background-color: #0F1117; border: 1px solid #1E2030;">
+        <div class="flex items-start justify-between mb-3">
+          <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center" style="background-color: rgba(223, 107, 51, 0.15); color: #DF6B33;">
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+            </svg>
+          </div>
+          <span class="font-inter text-xs font-medium px-2 py-1 rounded-full" style="background-color: rgba(34, 197, 94, 0.15); color: #22C55E;">+18.4%</span>
+        </div>
+        <p class="font-inter text-xs sm:text-sm mb-1" style="color: #6B7280;">Total Revenue</p>
+        <p class="font-poppins text-xl sm:text-2xl font-bold text-white">$561,900</p>
+      </div>
+
+      <div class="rounded-2xl p-4 sm:p-5" style="background-color: #0F1117; border: 1px solid #1E2030;">
+        <div class="flex items-start justify-between mb-3">
+          <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center" style="background-color: rgba(34, 197, 94, 0.15); color: #22C55E;">
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007ZM8.625 10.5a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm7.5 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z" />
+            </svg>
+          </div>
+          <span class="font-inter text-xs font-medium px-2 py-1 rounded-full" style="background-color: rgba(34, 197, 94, 0.15); color: #22C55E;">+12.7%</span>
+        </div>
+        <p class="font-inter text-xs sm:text-sm mb-1" style="color: #6B7280;">Total Orders</p>
+        <p class="font-poppins text-xl sm:text-2xl font-bold text-white">6,792</p>
+      </div>
+
+      <div class="rounded-2xl p-4 sm:p-5" style="background-color: #0F1117; border: 1px solid #1E2030;">
+        <div class="flex items-start justify-between mb-3">
+          <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center" style="background-color: rgba(59, 130, 246, 0.15); color: #3B82F6;">
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" />
+            </svg>
+          </div>
+          <span class="font-inter text-xs font-medium px-2 py-1 rounded-full" style="background-color: rgba(34, 197, 94, 0.15); color: #22C55E;">+9.3%</span>
+        </div>
+        <p class="font-inter text-xs sm:text-sm mb-1" style="color: #6B7280;">Active Customers</p>
+        <p class="font-poppins text-xl sm:text-2xl font-bold text-white">4,281</p>
+      </div>
+
+      <div class="rounded-2xl p-4 sm:p-5" style="background-color: #0F1117; border: 1px solid #1E2030;">
+        <div class="flex items-start justify-between mb-3">
+          <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center" style="background-color: rgba(168, 85, 247, 0.15); color: #A855F7;">
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z" />
+            </svg>
+          </div>
+          <span class="font-inter text-xs font-medium px-2 py-1 rounded-full" style="background-color: rgba(34, 197, 94, 0.15); color: #22C55E;">+0.6%</span>
+        </div>
+        <p class="font-inter text-xs sm:text-sm mb-1" style="color: #6B7280;">Conversion Rate</p>
+        <p class="font-poppins text-xl sm:text-2xl font-bold text-white">3.24%</p>
+      </div>
+    </div>
+
+    <!-- Charts Row -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6 mb-6">
+
+      <!-- Revenue Trend -->
+      <div class="lg:col-span-2 rounded-2xl p-4 sm:p-5" style="background-color: #0F1117; border: 1px solid #1E2030;">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h2 class="font-poppins text-base sm:text-lg font-bold text-white">Revenue Trend</h2>
+            <p class="font-inter text-xs mt-0.5" style="color: #6B7280;">Monthly revenue over the year</p>
+          </div>
+          <div class="flex items-center gap-2 font-inter text-xs" style="color: #6B7280;">
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background-color: #DF6B33;"></span> Revenue</span>
+          </div>
+        </div>
+        <div style="height: 260px;">
+          <canvas id="revenueChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Sales by Category -->
+      <div class="rounded-2xl p-4 sm:p-5" style="background-color: #0F1117; border: 1px solid #1E2030;">
+        <div class="mb-4">
+          <h2 class="font-poppins text-base sm:text-lg font-bold text-white">Sales by Category</h2>
+          <p class="font-inter text-xs mt-0.5" style="color: #6B7280;">Revenue distribution</p>
+        </div>
+        <div style="height: 180px;">
+          <canvas id="categoryChart"></canvas>
+        </div>
+        <div class="space-y-2 mt-4" id="categoryLegend"></div>
+      </div>
+    </div>
+
+    <!-- Second Charts Row -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 mb-6">
+
+      <!-- Orders by Month -->
+      <div class="rounded-2xl p-4 sm:p-5" style="background-color: #0F1117; border: 1px solid #1E2030;">
+        <div class="mb-4">
+          <h2 class="font-poppins text-base sm:text-lg font-bold text-white">Orders by Month</h2>
+          <p class="font-inter text-xs mt-0.5" style="color: #6B7280;">Monthly order volume</p>
+        </div>
+        <div style="height: 220px;">
+          <canvas id="ordersChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Traffic Sources -->
+      <div class="rounded-2xl p-4 sm:p-5" style="background-color: #0F1117; border: 1px solid #1E2030;">
+        <div class="mb-4">
+          <h2 class="font-poppins text-base sm:text-lg font-bold text-white">Traffic Sources</h2>
+          <p class="font-inter text-xs mt-0.5" style="color: #6B7280;">Visitor acquisition channels</p>
+        </div>
+        <div class="space-y-3" id="trafficContainer"></div>
+      </div>
+    </div>
+
+    <!-- Tables Row -->
+    <div class="grid grid-cols-1 xl:grid-cols-2 gap-4 sm:gap-6 mb-6">
+
+      <!-- Top Products -->
+      <div class="rounded-2xl" style="background-color: #0F1117; border: 1px solid #1E2030;">
+        <div class="px-5 pt-5 pb-3">
+          <h2 class="font-poppins text-base sm:text-lg font-bold text-white">Top Products</h2>
+          <p class="font-inter text-sm mt-0.5" style="color: #6B7280;">Best-selling products by revenue</p>
+        </div>
+        <div class="overflow-x-auto -mx-5 px-5 pb-5">
+          <table class="w-full">
+            <thead>
+              <tr style="border-bottom: 1px solid #1E2030;">
+                <th class="font-inter text-xs font-medium pb-3 pr-3 text-left" style="color: #6B7280;">#</th>
+                <th class="font-inter text-xs font-medium pb-3 pr-3 text-left" style="color: #6B7280;">Product</th>
+                <th class="font-inter text-xs font-medium pb-3 pr-3 text-right hidden sm:table-cell" style="color: #6B7280;">Sales</th>
+                <th class="font-inter text-xs font-medium pb-3 text-right" style="color: #6B7280;">Revenue</th>
+                <th class="font-inter text-xs font-medium pb-3 text-right" style="color: #6B7280;">Status</th>
+              </tr>
+            </thead>
+            <tbody id="productsTable"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Recent Orders -->
+      <div class="rounded-2xl" style="background-color: #0F1117; border: 1px solid #1E2030;">
+        <div class="px-5 pt-5 pb-3">
+          <h2 class="font-poppins text-base sm:text-lg font-bold text-white">Recent Orders</h2>
+          <p class="font-inter text-sm mt-0.5" style="color: #6B7280;">Latest customer orders</p>
+        </div>
+        <div class="overflow-x-auto -mx-5 px-5 pb-5">
+          <table class="w-full">
+            <thead>
+              <tr style="border-bottom: 1px solid #1E2030;">
+                <th class="font-inter text-xs font-medium pb-3 pr-3 text-left" style="color: #6B7280;">Order</th>
+                <th class="font-inter text-xs font-medium pb-3 pr-3 text-left hidden md:table-cell" style="color: #6B7280;">Customer</th>
+                <th class="font-inter text-xs font-medium pb-3 pr-3 text-right hidden sm:table-cell" style="color: #6B7280;">Date</th>
+                <th class="font-inter text-xs font-medium pb-3 pr-3 text-right" style="color: #6B7280;">Amount</th>
+                <th class="font-inter text-xs font-medium pb-3 text-right" style="color: #6B7280;">Status</th>
+              </tr>
+            </thead>
+            <tbody id="ordersTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Summary Stats -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+      <div class="rounded-2xl p-4 sm:p-5 text-center" style="background-color: #0F1117; border: 1px solid #1E2030;">
+        <p class="font-inter text-xs mb-1" style="color: #6B7280;">Avg. Order Value</p>
+        <p class="font-poppins text-xl font-bold" style="color: #DF6B33;">$82.73</p>
+      </div>
+      <div class="rounded-2xl p-4 sm:p-5 text-center" style="background-color: #0F1117; border: 1px solid #1E2030;">
+        <p class="font-inter text-xs mb-1" style="color: #6B7280;">Top Category</p>
+        <p class="font-poppins text-xl font-bold text-white">Electronics</p>
+        <p class="font-inter text-xs" style="color: #22C55E;">+12.4%</p>
+      </div>
+      <div class="rounded-2xl p-4 sm:p-5 text-center" style="background-color: #0F1117; border: 1px solid #1E2030;">
+        <p class="font-inter text-xs mb-1" style="color: #6B7280;">Total Visitors</p>
+        <p class="font-poppins text-xl font-bold text-white">110,820</p>
+      </div>
+      <div class="rounded-2xl p-4 sm:p-5 text-center" style="background-color: #0F1117; border: 1px solid #1E2030;">
+        <p class="font-inter text-xs mb-1" style="color: #6B7280;">Top Growth</p>
+        <p class="font-poppins text-xl font-bold text-white">Beauty</p>
+        <p class="font-inter text-xs" style="color: #22C55E;">+22.1%</p>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // ─── Data ───────────────────────────────────────────────────────────────────
+    const monthlyRevenue = [
+      { month: 'Jan', revenue: 28400, orders: 342 },
+      { month: 'Feb', revenue: 31200, orders: 389 },
+      { month: 'Mar', revenue: 29800, orders: 356 },
+      { month: 'Apr', revenue: 38500, orders: 421 },
+      { month: 'May', revenue: 42100, orders: 478 },
+      { month: 'Jun', revenue: 46800, orders: 534 },
+      { month: 'Jul', revenue: 51200, orders: 589 },
+      { month: 'Aug', revenue: 48900, orders: 561 },
+      { month: 'Sep', revenue: 54300, orders: 612 },
+      { month: 'Oct', revenue: 62100, orders: 698 },
+      { month: 'Nov', revenue: 78400, orders: 845 },
+      { month: 'Dec', revenue: 89200, orders: 967 },
+    ];
+
+    const categorySales = [
+      { category: 'Electronics', sales: 184200, color: '#DF6B33' },
+      { category: 'Fashion',     sales: 142800, color: '#3B82F6' },
+      { category: 'Home & Living', sales: 98300, color: '#22C55E' },
+      { category: 'Beauty',      sales: 76100,  color: '#A855F7' },
+      { category: 'Sports',     sales: 54200,  color: '#14B8A6' },
+      { category: 'Books',      sales: 28400,  color: '#EF4444' },
+    ];
+
+    const topProducts = [
+      { rank: 1, name: 'Wireless Earbuds Pro',      category: 'Electronics', sales: 2840, revenue: 170400, status: 'In Stock' },
+      { rank: 2, name: 'Smart Fitness Watch X3',     category: 'Electronics', sales: 2340, revenue: 163800, status: 'Low Stock' },
+      { rank: 3, name: 'Premium Skincare Set',        category: 'Beauty',      sales: 1980, revenue: 79200,  status: 'In Stock' },
+      { rank: 4, name: 'Minimalist Desk Lamp',      category: 'Home & Living',sales: 1760, revenue: 52800,  status: 'In Stock' },
+      { rank: 5, name: 'Running Shoes Ultra',        category: 'Sports',      sales: 1540, revenue: 107800, status: 'In Stock' },
+      { rank: 6, name: 'Designer Sunglasses',        category: 'Fashion',     sales: 1320, revenue: 52800,  status: 'Low Stock' },
+      { rank: 7, name: 'Portable Charger 20000mAh',  category: 'Electronics', sales: 1210, revenue: 48300,  status: 'In Stock' },
+      { rank: 8, name: 'Yoga Mat Premium',           category: 'Sports',      sales: 1090, revenue: 43600,  status: 'In Stock' },
+      { rank: 9, name: 'Scented Candle Collection',  category: 'Home & Living',sales: 980, revenue: 29400,  status: 'In Stock' },
+      { rank: 10, name: 'Vitamin C Serum',            category: 'Beauty',      sales: 890,  revenue: 35500,  status: 'Low Stock' },
+    ];
+
+    const recentOrders = [
+      { id: 'ORD-7841', customer: 'Alice Johnson',    date: '2026-04-21', amount: 249.99, items: 3, status: 'Delivered',  payment: 'Credit Card' },
+      { id: 'ORD-7842', customer: 'Marcus Chen',       date: '2026-04-21', amount: 89.50,  items: 1, status: 'Shipped',    payment: 'PayPal' },
+      { id: 'ORD-7843', customer: 'Sofia Rodriguez',  date: '2026-04-20', amount: 432.00, items: 5, status: 'Processing', payment: 'Credit Card' },
+      { id: 'ORD-7844', customer: 'Liam Patel',       date: '2026-04-20', amount: 156.75, items: 2, status: 'Delivered',  payment: 'Bank Transfer' },
+      { id: 'ORD-7845', customer: 'Emma Wilson',      date: '2026-04-20', amount: 67.99,  items: 1, status: 'Cancelled',  payment: 'Credit Card' },
+      { id: 'ORD-7846', customer: 'Noah Kim',         date: '2026-04-19', amount: 318.40, items: 4, status: 'Delivered',  payment: 'PayPal' },
+      { id: 'ORD-7847', customer: 'Olivia Brown',    date: '2026-04-19', amount: 94.20,  items: 2, status: 'Shipped',    payment: 'Credit Card' },
+      { id: 'ORD-7848', customer: 'Ethan Martinez',   date: '2026-04-18', amount: 521.00, items: 6, status: 'Processing', payment: 'Bank Transfer' },
+      { id: 'ORD-7849', customer: 'Ava Thompson',     date: '2026-04-18', amount: 142.30, items: 3, status: 'Delivered',  payment: 'Credit Card' },
+      { id: 'ORD-7850', customer: 'James Garcia',     date: '2026-04-17', amount: 78.90,  items: 1, status: 'Shipped',    payment: 'PayPal' },
+    ];
+
+    const trafficSources = [
+      { source: 'Organic Search',  visitors: 42300, percentage: 38.2, color: '#DF6B33' },
+      { source: 'Direct',          visitors: 28600, percentage: 25.8, color: '#3B82F6' },
+      { source: 'Social Media',    visitors: 19400, percentage: 17.5, color: '#22C55E' },
+      { source: 'Email Marketing', visitors: 12100, percentage: 10.9, color: '#A855F7' },
+      { source: 'Referral',        visitors: 8420,  percentage: 7.6,  color: '#14B8A6' },
+    ];
+
+    // ─── Chart.js defaults ─────────────────────────────────────────────────────
+    const ChartDefaults = {
+      color: '#9CA3AF',
+      borderColor: '#1E2030',
+      font: { family: 'Inter, sans-serif', size: 11 },
+    };
+    Chart.defaults.color = ChartDefaults.color;
+    Chart.defaults.borderColor = ChartDefaults.borderColor;
+    Chart.defaults.font.family = ChartDefaults.font.family;
+    Chart.defaults.font.size = ChartDefaults.font.size;
+
+    // ─── Revenue Trend (Area Chart) ─────────────────────────────────────────────
+    const revenueCtx = document.getElementById('revenueChart').getContext('2d');
+    const revenueGradient = revenueCtx.createLinearGradient(0, 0, 0, 260);
+    revenueGradient.addColorStop(0, 'rgba(223, 107, 51, 0.25)');
+    revenueGradient.addColorStop(1, 'rgba(223, 107, 51, 0.01)');
+
+    new Chart(revenueCtx, {
+      type: 'line',
+      data: {
+        labels: monthlyRevenue.map(m => m.month),
+        datasets: [{
+          label: 'Revenue',
+          data: monthlyRevenue.map(m => m.revenue),
+          borderColor: '#DF6B33',
+          backgroundColor: revenueGradient,
+          borderWidth: 2.5,
+          fill: true,
+          tension: 0.4,
+          pointBackgroundColor: '#DF6B33',
+          pointBorderColor: '#0F1117',
+          pointBorderWidth: 2,
+          pointRadius: 4,
+          pointHoverRadius: 6,
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false }, tooltip: {
+          backgroundColor: '#0F1117',
+          borderColor: '#1E2030',
+          borderWidth: 1,
+          titleColor: '#9CA3AF',
+          bodyColor: '#E5E7EB',
+          bodyFont: { family: 'Inter, sans-serif', weight: 600 },
+          padding: 10,
+          cornerRadius: 12,
+          callbacks: { label: ctx => `Revenue: $${ctx.raw.toLocaleString()}` }
+        }},
+        scales: {
+          x: { grid: { display: false }, border: { display: false }, ticks: { font: { family: 'Inter, sans-serif', size: 11 } } },
+          y: {
+            grid: { color: '#1E2030', drawBorder: false },
+            border: { display: false, dash: [4, 4] },
+            ticks: { font: { family: 'Inter, sans-serif', size: 11 }, callback: v => `$${(v/1000).toFixed(0)}k` }
+          }
+        }
+      }
+    });
+
+    // ─── Category (Doughnut Chart) ──────────────────────────────────────────────
+    const categoryCtx = document.getElementById('categoryChart').getContext('2d');
+    new Chart(categoryCtx, {
+      type: 'doughnut',
+      data: {
+        labels: categorySales.map(c => c.category),
+        datasets: [{
+          data: categorySales.map(c => c.sales),
+          backgroundColor: categorySales.map(c => c.color),
+          borderWidth: 0,
+          hoverOffset: 6,
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        cutout: '62%',
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            backgroundColor: '#0F1117',
+            borderColor: '#1E2030',
+            borderWidth: 1,
+            titleColor: '#9CA3AF',
+            bodyColor: '#E5E7EB',
+            bodyFont: { family: 'Inter, sans-serif', weight: 600 },
+            padding: 10,
+            cornerRadius: 12,
+            callbacks: { label: ctx => `$${ctx.raw.toLocaleString()}` }
+          }
+        }
+      }
+    });
+
+    // Category legend
+    const legendEl = document.getElementById('categoryLegend');
+    categorySales.forEach(c => {
+      legendEl.innerHTML += `
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full flex-shrink-0" style="background-color: ${c.color};"></span>
+            <span class="font-inter text-xs text-gray-300 truncate">${c.category}</span>
+          </div>
+          <span class="font-inter text-xs font-medium" style="color: ${c.color};">$${(c.sales/1000).toFixed(1)}k</span>
+        </div>`;
+    });
+
+    // ─── Orders (Bar Chart) ─────────────────────────────────────────────────────
+    const ordersCtx = document.getElementById('ordersChart').getContext('2d');
+    new Chart(ordersCtx, {
+      type: 'bar',
+      data: {
+        labels: monthlyRevenue.map(m => m.month),
+        datasets: [{
+          label: 'Orders',
+          data: monthlyRevenue.map(m => m.orders),
+          backgroundColor: '#22C55E',
+          borderRadius: 4,
+          borderSkipped: false,
+          barThickness: 20,
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            backgroundColor: '#0F1117',
+            borderColor: '#1E2030',
+            borderWidth: 1,
+            titleColor: '#9CA3AF',
+            bodyColor: '#E5E7EB',
+            bodyFont: { family: 'Inter, sans-serif', weight: 600 },
+            padding: 10,
+            cornerRadius: 12,
+            callbacks: { label: ctx => `${ctx.raw.toLocaleString()} orders` }
+          }
+        },
+        scales: {
+          x: { grid: { display: false }, border: { display: false }, ticks: { font: { family: 'Inter, sans-serif', size: 11 } } },
+          y: {
+            grid: { color: '#1E2030', drawBorder: false },
+            border: { display: false },
+            ticks: { font: { family: 'Inter, sans-serif', size: 11 } }
+          }
+        }
+      }
+    });
+
+    // ─── Traffic Sources (progress bars) ───────────────────────────────────────
+    const trafficEl = document.getElementById('trafficContainer');
+    trafficSources.forEach(item => {
+      trafficEl.innerHTML += `
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="font-inter text-xs text-gray-300">${item.source}</span>
+            <div class="flex items-center gap-2">
+              <span class="font-inter text-xs font-medium text-gray-300">${item.visitors.toLocaleString()}</span>
+              <span class="font-inter text-xs font-medium" style="color: ${item.color};">${item.percentage}%</span>
+            </div>
+          </div>
+          <div class="w-full h-2 rounded-full overflow-hidden" style="background-color: #14161F;">
+            <div class="h-full rounded-full transition-all" style="width: ${item.percentage}%; background-color: ${item.color};"></div>
+          </div>
+        </div>`;
+    });
+
+    // ─── Status Badge helper ───────────────────────────────────────────────────
+    function statusBadge(status) {
+      const styles = {
+        'In Stock':   { bg: 'rgba(34, 197, 94, 0.15)',   color: '#22C55E' },
+        'Low Stock':  { bg: 'rgba(223, 107, 51, 0.15)', color: '#DF6B33' },
+        'Out of Stock': { bg: 'rgba(239, 68, 68, 0.15)', color: '#EF4444' },
+        'Delivered':  { bg: 'rgba(34, 197, 94, 0.15)',  color: '#22C55E' },
+        'Shipped':    { bg: 'rgba(59, 130, 246, 0.15)', color: '#3B82F6' },
+        'Processing': { bg: 'rgba(223, 107, 51, 0.15)',  color: '#DF6B33' },
+        'Cancelled':  { bg: 'rgba(239, 68, 68, 0.15)',  color: '#EF4444' },
+      };
+      const s = styles[status] || styles['Processing'];
+      return `<span style="background-color:${s.bg};color:${s.color};padding:0.25rem 0.625rem;border-radius:9999px;font-size:0.75rem;font-family:Inter,sans-serif;font-weight:500;">${status}</span>`;
+    }
+
+    // ─── Top Products Table ────────────────────────────────────────────────────
+    const productsEl = document.getElementById('productsTable');
+    topProducts.forEach(p => {
+      productsEl.innerHTML += `
+        <tr style="border-bottom: 1px solid #1E2030;">
+          <td class="font-inter text-xs py-3 pr-3" style="color: #6B7280;">${p.rank}</td>
+          <td class="py-3 pr-3">
+            <p class="font-inter text-xs font-medium text-white truncate max-w-[140px] sm:max-w-[180px]">${p.name}</p>
+            <p class="font-inter text-xs hidden sm:block" style="color: #6B7280;">${p.category}</p>
+          </td>
+          <td class="font-inter text-xs py-3 pr-3 text-right hidden sm:table-cell" style="color: #9CA3AF;">${p.sales.toLocaleString()}</td>
+          <td class="font-inter text-xs font-medium py-3 text-right" style="color: #DF6B33;">$${p.revenue.toLocaleString()}</td>
+          <td class="py-3 text-right">${statusBadge(p.status)}</td>
+        </tr>`;
+    });
+
+    // ─── Recent Orders Table ───────────────────────────────────────────────────
+    const ordersEl = document.getElementById('ordersTable');
+    recentOrders.forEach(o => {
+      ordersEl.innerHTML += `
+        <tr style="border-bottom: 1px solid #1E2030;">
+          <td class="font-inter text-xs py-3 pr-3 font-medium" style="color: #DF6B33;">${o.id}</td>
+          <td class="py-3 pr-3 hidden md:table-cell">
+            <p class="font-inter text-xs font-medium text-white truncate max-w-[160px]">${o.customer}</p>
+            <p class="font-inter text-xs hidden sm:block" style="color: #6B7280;">${o.payment} · ${o.items} item${o.items > 1 ? 's' : ''}</p>
+          </td>
+          <td class="font-inter text-xs py-3 pr-3 text-right hidden sm:table-cell" style="color: #9CA3AF;">${o.date}</td>
+          <td class="font-inter text-xs font-medium py-3 text-right" style="color: #E5E7EB;">$${o.amount.toFixed(2)}</td>
+          <td class="py-3 text-right">${statusBadge(o.status)}</td>
+        </tr>`;
+    });
+  </script>
+
+</body>
+</html>
